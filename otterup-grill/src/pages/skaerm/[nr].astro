@@ -10,6 +10,7 @@ export const getStaticPaths = () => skaerme.map((s, i) => ({ params: { nr: Strin
 const { s } = Astro.props;
 const navn = s.titel.join(' ').replace('- ', '');
 const foto = billede(`skaerm-${Astro.params.nr}`);
+const foto2 = billede(`skaerm-${Astro.params.nr}b`);
 ---
 <!doctype html>
 <html lang="da">
@@ -22,16 +23,18 @@ const foto = billede(`skaerm-${Astro.params.nr}`);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <main class:list={['board', foto && 'board--foto']}>
+    <main class="board">
       <header class="felt">
         <p class="navn">{site.name}</p>
         <h1 aria-label={navn}>{s.titel.map((l) => <span data-bred>{l}</span>)}</h1>
-        {foto && <Image class="foto" src={foto} alt="" width={1000} loading="eager" />}
+        {foto
+          ? <Image class="foto" src={foto} alt="" width={1000} loading="eager" />
+          : <div class="foto ramme"><p><b>Billede</b>{s.motiv}</p></div>}
         <div class="fakta"><strong data-bred>{s.fakta.stort}</strong><p>{s.fakta.tekst}</p></div>
       </header>
       <div class="cols">
-        {s.cols.map((groups) => (
-          <div class="col">
+        {s.cols.map((groups, ci) => (
+          <div class:list={['col', s.ekstra?.kol === ci && 'col--foto']}>
             {groups.map((g) => (
               <table style={`flex-grow:${g.items.length}`}>
                 <thead><tr><th scope="col"><h2>{g.title}</h2></th>{(g.cols ?? ['']).map((c) => <th scope="col">{c || <span class="sr">Pris</span>}</th>)}</tr></thead>
@@ -45,6 +48,9 @@ const foto = billede(`skaerm-${Astro.params.nr}`);
                 </tbody>
               </table>
             ))}
+            {s.ekstra?.kol === ci && (foto2
+              ? <div class="foto2"><Image src={foto2} alt="" width={1400} loading="eager" /></div>
+              : <div class="foto2 ramme"><p><b>Billede</b>{s.ekstra.motiv}</p></div>)}
           </div>
         ))}
       </div>
