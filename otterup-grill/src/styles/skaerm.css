@@ -1,0 +1,46 @@
+@font-face { font-family: 'Poppins'; src: url('@fontsource/poppins/files/poppins-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('@fontsource/poppins/files/poppins-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* 1rem = 16 px på en skærm på 1920 x 1080. Alt vokser med på større skærme. */
+html { font-size: min(calc(100vw / 120), calc(100vh / 67.5)); }
+body { display: grid; place-items: center; height: 100vh; overflow: hidden; background: #111827; color: #f5f5f5; font-family: 'Poppins', system-ui, sans-serif; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.board { --s: 1; --flamme: 9.5rem; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: 120rem; height: 67.5rem; overflow: hidden; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding: 2rem 3.5rem 1.25rem; }
+h1 { font-size: 5rem; font-weight: 800; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+header p { padding: 0.75rem 1.75rem; border-radius: 99px; background: #d97706; color: #111827; font-size: 1.875rem; font-weight: 600; line-height: 1.2; white-space: nowrap; rotate: 2deg; }
+.cols { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem; min-height: 0; margin: 0 3rem; }
+.col { display: flex; flex-direction: column; gap: 1.5rem; min-height: 0; height: 100%; }
+/* Kortene fylder hele højden, og rækkerne fordeler sig */
+.kort { flex: 1 0 auto; display: flex; padding: calc(1.1rem * var(--s)) 1.875rem calc(0.6rem * var(--s)); border-radius: 2rem; background: #1f2937; }
+table { width: 100%; border-spacing: 0; }
+thead th { height: 1px; padding-bottom: calc(0.25rem * var(--s)); vertical-align: baseline; }
+h2 { font-size: calc(2.375rem * var(--s)); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; color: #f59e0b; }
+th { text-align: left; font-weight: 400; }
+thead th:not(:first-child) { font-size: calc(1.4rem * var(--s)); color: #e5e7eb; }
+thead th:not(:first-child), td { width: calc(9.25rem * var(--s)); text-align: right; white-space: nowrap; }
+tbody th, td { padding-block: calc(0.55rem * var(--s)); vertical-align: middle; }
+tbody tr + tr > * { border-top: 0.1875rem dotted #4b5563; }
+b { display: block; font-size: calc(2rem * var(--s)); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+tbody span { display: block; margin-top: calc(0.1rem * var(--s)); font-size: calc(1.375rem * var(--s)); line-height: 1.3; color: #d1d5db; text-wrap: pretty; }
+td { font-size: calc(2.375rem * var(--s)); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #fbbf24; }
+small { font-size: 0.55em; font-weight: 600; letter-spacing: 0; }
+footer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.25rem 3rem 1.5rem; font-size: 1.5rem; }
+footer p { padding: 0.625rem 1.5rem; border-radius: 99px; background: #111827; white-space: nowrap; }
+footer p:last-child { margin-left: auto; }
+.note { font-weight: 600; color: #fbbf24; }
+.tilbud { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin: 0.75rem 0.5rem; padding: calc(1.5rem * var(--s)) calc(2.25rem * var(--s)); border-radius: 2rem; background: #f5f5f5; color: #111827; rotate: -1.5deg; }
+.tilbud b { font-size: calc(2.5rem * var(--s)); font-weight: 800; letter-spacing: -0.03em; }
+.tilbud span { display: block; font-size: calc(1.5rem * var(--s)); line-height: 1.35; }
+.tilbud strong { color: #991b1b; font-size: calc(4rem * var(--s)); font-weight: 800; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+
+/* Med billede */
+.board--foto { grid-template-columns: minmax(0, 1fr) 31rem; }
+.board--foto > * { grid-column: 1; }
+.board--foto .flammer { grid-column: 1 / -1; }
+.board--foto .foto { grid-column: 2; grid-row: 1 / -1; align-self: center; width: 28.5rem; height: 58rem; margin-top: -4rem; border-radius: 2.5rem; object-fit: cover; }
+.board--foto h1 { font-size: 4rem; }
+.board--foto header p { display: none; }
+.board--foto .cols { gap: 1.5rem; margin-right: 1.5rem; }
+.board--foto footer { font-size: 1.25rem; padding-right: 1.5rem; }

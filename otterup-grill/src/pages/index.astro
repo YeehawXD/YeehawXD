@@ -2,27 +2,41 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import burger from '../assets/burger.jpg';
-import { menu, site, clock } from '../data/site';
+import Flammer from '../components/Flammer.astro';
+import { billede } from '../data/billeder';
+import { menu, site, clock, ret, note } from '../data/site';
 const hours = `kl. ${clock(site.opens)} til ${clock(site.closes)}`;
+const foto = billede('forside');
+const sedler = [['burgere', 'Big burger'], ['sandwich', 'Bøfsandwich med brun sovs'], ['kylling', '½ spydstegt kylling']]
+  .map(([id, name]) => { const r = ret(id, name); return { id, name, fra: r.fra, to: Array.isArray(r.price) }; });
 ---
 <Base>
   <section class="hero">
-    <div class="hero__text">
-      <h1>{site.name.replace(' i ', ' i\u00a0')}</h1>
-      <p class="hero__tag">Saftige burgere, bøfsandwich med brun sovs og kylling stegt på spyd.</p>
-      <div class="hero__cta">
-        <a class="btn" href="#menukort">Se menukort</a>
-        <a class="btn btn--line" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <h1>{site.name.replace(' i ', ' i\u00a0')}</h1>
+        <p class="hero__tag"><strong>Sulten? Så kom forbi.</strong> Vi har burgere, bøfsandwich med brun sovs og kylling stegt på spyd.</p>
+        <div class="hero__cta">
+          {site.orderUrl && <a class="btn" href={site.orderUrl}>Bestil online</a>}
+          <a class:list={['btn', site.orderUrl && 'btn--line']} href="#menukort">Se menukort</a>
+          <a class="btn btn--line" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
+        </div>
+        <p class="status"><span data-status>Åbent alle dage {hours}</span></p>
       </div>
-      <p class="status"><span data-status>Åbent alle dage {hours}</span></p>
+      {foto ? (
+        <div class="hero__img">
+          <Picture src={foto} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 34rem, 100vw" alt="Mad fra Grillen i Otterup" loading="eager" fetchpriority="high" />
+        </div>
+      ) : (
+        <ul class="sedler">
+          {sedler.map((s) => <li><a href={`#${s.id}`}><b>{s.name}</b><span>{s.to && 'fra '}<strong>{s.fra}</strong> kr.</span></a></li>)}
+        </ul>
+      )}
     </div>
-    <div class="hero__img">
-      <Picture src={burger} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 56rem) 55vw, 100vw" alt="Dobbelt cheeseburger med bacon, smeltet ost og salat" loading="eager" fetchpriority="high" />
-    </div>
+    <Flammer />
   </section>
 
-  <section class="sec" id="menukort">
+  <section class="sec sec--ark" id="menukort">
     <div class="wrap">
       <h2>Menukort</h2>
       <p class="sec__intro">Har du allergi? Spørg ved disken, eller ring til os.</p>
@@ -42,7 +56,7 @@ const hours = `kl. ${clock(site.opens)} til ${clock(site.closes)}`;
                   <tbody>
                     {g.items.map((i) => (
                       <tr>
-                        <th scope="row"><b>{i.name}</b>{i.note && <span>{i.note}</span>}</th>
+                        <th scope="row"><b>{i.name}</b>{i.note && <span>{note(i.note)}</span>}</th>
                         {[i.price].flat().map((p) => <td colspan={g.cols && !Array.isArray(i.price) ? 2 : undefined}>{i.plus && '+'}{p} kr.</td>)}
                       </tr>
                     ))}
@@ -60,12 +74,13 @@ const hours = `kl. ${clock(site.opens)} til ${clock(site.closes)}`;
     <div class="wrap split">
       <h2>Åbningstider</h2>
       <div>
-        <p class="big">Mandag til søndag<br />{hours}</p>
+        <p class="big">Alle dage<br />{hours}</p>
         <p class="status"><span data-status>Åbent alle dage</span></p>
-        <div class="note">
-          <h3>Spydstegt kylling</h3>
-          <p>Bestil helst inden kl. {clock(site.chicken.orderBy)}. Kyllingerne er klar ca. kl. {clock(site.chicken.ready)}.</p>
-        </div>
+      </div>
+      <div class="seddel">
+        <h3>Kylling fra spyddet</h3>
+        <p class="seddel__tid">Klar ca. {clock(site.chicken.ready)}</p>
+        <p>Ring og bestil inden kl. {clock(site.chicken.orderBy)}.</p>
       </div>
     </div>
   </section>
@@ -74,16 +89,17 @@ const hours = `kl. ${clock(site.opens)} til ${clock(site.closes)}`;
     <div class="wrap split">
       <h2>Find os</h2>
       <div class="contact">
-        <div>
+        <div class="kort">
           <p class="lbl">Adresse</p>
           <address class="big">{site.street}<br />{site.zip} {site.city}</address>
           <a class="btn btn--line" href={site.route}><Icon name="pin" />Vis rute</a>
         </div>
-        <div>
+        <div class="kort kort--varm">
           <p class="lbl">Telefon</p>
           <a class="big" href={site.phoneHref}>{site.phone}</a>
           <p>Ring, og sig, hvad du vil have, og hvornår du henter.</p>
-          <a class="btn" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
+          <a class="btn btn--moerk" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
+          {site.orderUrl && <a class="btn btn--line" href={site.orderUrl}>Bestil online</a>}
         </div>
       </div>
     </div>

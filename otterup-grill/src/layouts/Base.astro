@@ -2,7 +2,8 @@
 import { site, clock } from '../data/site';
 import Icon from '../components/Icon.astro';
 import '../styles/site.css';
-import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import font from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import fontFed from '@fontsource/poppins/files/poppins-latin-800-normal.woff2?url';
 
 interface Props { title?: string; description?: string; noindex?: boolean }
 const { title = site.title, description = site.description, noindex } = Astro.props;
@@ -52,7 +53,8 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontFed} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body id="forside">
@@ -63,7 +65,9 @@ const jsonLd = {
         <nav class="nav" id="nav" aria-label="Hovedmenu">
           {nav.map((n) => <a href={n.href}>{n.label}</a>)}
         </nav>
-        <a class="btn head__call" href={site.phoneHref} aria-label={`Ring til os på ${site.phone}`}><Icon name="phone" />Ring</a>
+        {site.orderUrl
+          ? <a class="btn head__call" href={site.orderUrl}>Bestil<span class="sr-only"> online</span></a>
+          : <a class="btn head__call" href={site.phoneHref} aria-label={`Ring til os på ${site.phone}`}><Icon name="phone" />Ring</a>}
         <button class="head__toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Navigation"><Icon name="bars" class="bars" /><Icon name="x" class="x" /></button>
       </div>
     </header>
@@ -75,7 +79,6 @@ const jsonLd = {
         <address><strong>{site.name}</strong><br />{site.street}<br />{site.zip} {site.city}</address>
         <p>Alle dage kl. {clock(site.opens)} til {clock(site.closes)}<br /><a href={site.phoneHref}>{site.phone}</a></p>
         <p><a href={site.route}>Rutevejledning</a><br /><a href={site.facebook}>Facebook</a></p>
-        <p class="foot__credit">Foto: Carlos Davila Cepeda, Unsplash</p>
       </div>
     </footer>
     <script>import '../scripts/site';</script>
