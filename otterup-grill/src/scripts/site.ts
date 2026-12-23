@@ -64,7 +64,7 @@ if (list) {
   };
   const pick = (n: number) => {
     show(n);
-    history.replaceState(null, '', tabs[n].hash);
+    try { history.replaceState(null, '', tabs[n].hash); } catch { /* siden er vist inde i en anden side */ }
     // Er man langt nede i en lang kategori, begynder den nye fra toppen.
     if (panels[n].getBoundingClientRect().top < 0) panels[n].scrollIntoView({ behavior: 'instant' });
   };

@@ -30,4 +30,6 @@ npm run build && npm run preview
 npm run skaerme    # i et andet vindue
 ```
 
+`npm run enkelt` (efter `npm run build`) samler hele hjemmesiden i én fil, `enkelt/index.html`, som kan åbnes direkte og sendes til andre.
+
 `dist/` kan lægges på ethvert almindeligt webhotel, også one.com.
