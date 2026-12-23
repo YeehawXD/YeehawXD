@@ -1,0 +1,42 @@
+---
+// To rækker kyllinger på spyd, tegnet i SVG. [data-a] er vinklen rundt om stangen, [data-r] afstanden fra den.
+const W = 1600, H = 520;
+const rows = [{ y: 140, xs: [-40, 370, 780, 1190] }, { y: 385, xs: [-250, 160, 570, 980, 1390] }];
+const parts = [
+  { a: 0.95, r: 62, kind: 'leg' }, { a: -0.95, r: 62, kind: 'leg' },
+  { a: 1.75, r: 70, kind: 'wing' }, { a: -1.75, r: 70, kind: 'wing' },
+];
+let seed = 0;
+const pose = (a: number, r: number, i: number, back: boolean) => {
+  const th = a + i * 1.7, c = Math.cos(th), show = back ? c <= 0 : c > 0;
+  return { transform: `translate(0 ${(r * Math.sin(th)).toFixed(2)}) scale(1 ${(0.35 + 0.65 * Math.abs(c)).toFixed(3)})`, style: show ? '' : 'visibility:hidden' };
+};
+---
+<div class="birds" data-birds aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="rod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f989a" /><stop offset=".32" stop-color="#f3f6f6" /><stop offset=".6" stop-color="#a9b2b4" /><stop offset="1" stop-color="#5f686a" /></linearGradient>
+      <clipPath id="body"><path d="M22 0C22-62 78-92 150-88c74 4 122 40 122 88s-48 84-122 88C78 92 22 62 22 0Z" /></clipPath>
+    </defs>
+    {rows.map((row) => (
+      <g transform={`translate(0 ${row.y})`}>
+        <rect x="-400" y="-6" width="2400" height="12" fill="url(#rod)" />
+        {row.xs.map((x) => { const i = seed++; return (
+          <g transform={`translate(${x} 0)`} data-bird>
+            {parts.map((p) => <g data-a={p.a} data-r={p.r} data-back="1" {...pose(p.a, p.r, i, true)}>{p.kind === 'leg'
+              ? <path d="M196-30c40-14 78-6 100 8l44-8c6-12 22-10 22 2 10 4 8 18-2 20 0 12-16 16-22 4l-44 6C268 24 226 34 196 24Z" fill="#a4520f" />
+              : <path d="M66-20c30-14 74-10 92 6 10 10 4 26-12 28C112 18 78 22 60 10 50 2 52-12 66-20Z" fill="#a4520f" />}</g>)}
+            <path d="M22 0C22-62 78-92 150-88c74 4 122 40 122 88s-48 84-122 88C78 92 22 62 22 0Z" fill="#d97a18" />
+            <g clip-path="url(#body)">
+              <g data-a="0" data-r="88" {...pose(0, 88, i, false)}><ellipse cx="140" cy="0" rx="112" ry="26" fill="#f4a62a" /><ellipse cx="124" cy="-4" rx="70" ry="9" fill="#ffd98a" /></g>
+              <g data-a="3.14" data-r="88" {...pose(3.14, 88, i, false)}><ellipse cx="146" cy="0" rx="104" ry="20" fill="#b9600f" /></g>
+              <path d="M10 30C60 70 220 74 284 22V110H10Z" fill="#8a3f0a" opacity=".28" />
+            </g>
+            {parts.map((p) => <g data-a={p.a} data-r={p.r} {...pose(p.a, p.r, i, false)}>{p.kind === 'leg'
+              ? <><path d="M172-34c44-18 96-12 124 8l44-6c6-12 22-10 22 2 10 4 8 18-2 20 0 12-16 16-22 4l-44 8c-28 24-82 34-122 20-20-10-20-46 0-56Z" fill="#c4650f" /><path d="M296-26l44-6c6-12 22-10 22 2 10 4 8 18-2 20 0 12-16 16-22 4l-42 7c4-10 4-18 0-27Z" fill="#fff1d6" /><path d="M186-20c30-12 66-10 88 0-24 0-56 2-88 10Z" fill="#f7b647" /></>
+              : <><path d="M60-22c34-16 82-10 102 8 10 12 4 28-14 30-38 4-74 10-94-4C42 2 44-14 60-22Z" fill="#b9600f" /><path d="M70-12c24-8 54-6 70 4-22 0-46 0-70 6Z" fill="#f0a033" /></>}</g>)}
+          </g>); })}
+      </g>
+    ))}
+  </svg>
+</div>

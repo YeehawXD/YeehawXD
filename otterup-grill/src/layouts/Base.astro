@@ -1,0 +1,101 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site, clock } from '../data/site';
+import Turn from '../components/Turn.astro';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/site.css';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = site.title, description = site.description, noindex } = Astro.props;
+const fullTitle = `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const nav = [{ href: '/menu/', label: 'Menu' }, { href: '/find-os/', label: 'Find os' }];
+const hm = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'FastFoodRestaurant',
+  name: site.name, url: site.url, image: ogImage, telephone: '+4530402020', servesCuisine: 'Dansk grillmad',
+  hasMenu: `${site.url}/menu/`, sameAs: [site.facebook],
+  address: { '@type': 'PostalAddress', streetAddress: site.street, postalCode: site.zip, addressLocality: site.city, addressCountry: 'DK' },
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: hm(site.opens), closes: hm(site.closes) },
+};
+---
+<!doctype html>
+<html lang="da" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#F4A62A" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/league-spartan-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-400_700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Gå til indhold</a>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <div class="curtain__slat"></div>)}</div>
+
+    <header class="head">
+      <Turn href="/" label={site.name} class="turn--name head__name" aria-current={here === '/' ? 'page' : undefined} />
+      <p class="head__status"><i aria-hidden="true"></i><span data-status>Åbent alle dage kl. {clock(site.opens)} til {clock(site.closes)}</span></p>
+      <nav class="head__nav" aria-label="Hovedmenu">
+        {nav.map((n) => <Turn href={n.href} label={n.label} class="turn--nav" aria-current={here === n.href ? 'page' : undefined} />)}
+      </nav>
+      <Turn href={site.phoneHref} label="Ring og bestil" back={site.phone} class="turn--btn turn--red head__call" />
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer class="foot">
+      <p class="foot__lead">Ring og bestil, og hent maden på {site.street}.</p>
+      <a class="foot__phone" href={site.phoneHref} aria-label={`Ring til ${site.name} på ${site.phone}`}>
+        <span class="foot__rod" aria-hidden="true"></span>
+        {site.phone.split(' ').map((p) => <span class="foot__pair"><span class="foot__in"><b>{p}</b><b aria-hidden="true">{p}</b></span></span>)}
+      </a>
+      <div class="foot__grid">
+        <address>{site.name}<br />{site.street}<br />{site.zip} {site.city}</address>
+        <p>Alle ugens dage<br />kl. {clock(site.opens)} til {clock(site.closes)}</p>
+        <p class="foot__links"><a class="link" href={site.route}>Rutevejledning</a><a class="link" href={site.facebook}>Facebook</a></p>
+        <p>Har du allergi?<br />Spørg ved disken, eller ring.</p>
+      </div>
+    </footer>
+
+    <div class="bar">
+      <a href={site.phoneHref} class="bar__call">Ring {site.phone}</a>
+      <a href={site.route} class="bar__route">Rute</a>
+    </div>
+
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

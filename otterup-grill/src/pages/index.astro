@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Spid from '../components/Spid.astro';
+import Birds from '../components/Birds.astro';
+import Sandwich from '../components/Sandwich.astro';
+import Hotdog from '../components/Hotdog.astro';
+import Turn from '../components/Turn.astro';
+import { site, menu, fromPrice, clock } from '../data/site';
+
+const words = ['GRILLEN', 'KYLLING', 'BURGERE', 'HOTDOGS'] as [string, string, string, string];
+const cat = (id: string) => menu.find((c) => c.id === id)!;
+const spit = cat('kylling').groups[0].items[0].price as [number, number];
+const beef = cat('sandwich').groups[0].items[1].price as [number, number];
+const dogs = cat('poelser').groups[0].items;
+const { orderBy, ready } = site.chicken;
+const pct = (h: number) => ((h - site.opens) / (site.closes - site.opens)).toFixed(4);
+const stops = [
+  { h: site.opens, text: 'Vi åbner' },
+  { h: orderBy, text: 'Bestil senest din kylling' },
+  { h: ready, text: 'Kyllingerne er klar, cirka' },
+  { h: site.closes, text: 'Vi lukker' },
+];
+---
+<Base>
+  <section class="hero">
+    <Spid words={words} class="hero__spid" />
+    <Spid words={words} start={1} class="hero__spid hero__spid--more" />
+    <Spid words={words} start={2} class="hero__spid hero__spid--more" />
+    <div class="hero__text">
+      <h1>Otterup Grill. Spydstegt kylling, burgere og hotdogs på {site.street}.</h1>
+      <div class="hero__cta">
+        <Turn href="/menu/" label="Se menuen" class="turn--btn turn--ink" />
+        <Turn label="Stop spyddet" class="turn--btn turn--line" data-spid-toggle />
+      </div>
+    </div>
+    <Birds />
+  </section>
+
+  <section class="day" aria-labelledby="dag">
+    <div class="day__top">
+      <h2 id="dag" data-turn>Ring inden kl. {clock(orderBy)}, hvis du vil have kylling fra spyddet</h2>
+      <div class="day__side" data-turn="0.08">
+        <p>De steges friske og er klar ca. kl. {clock(ready)}. <span data-bird-status>Ring til os, så lægger vi en til side.</span></p>
+        <dl class="pair">
+          <div><dt>Halv kylling</dt><dd>{spit[0]} kr.</dd></div>
+          <div><dt>Med pommes frites</dt><dd>{spit[1]} kr.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="line">
+      <div class="line__rod" aria-hidden="true"><span class="line__fill" data-day-fill style={`--to:${pct(orderBy)}`}></span></div>
+      <p class="line__now" data-now hidden><span></span></p>
+      <ol>
+        {stops.map((s) => <li style={`--p:${pct(s.h)}`}><strong>{clock(s.h)}</strong><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="beef" aria-labelledby="boef">
+    <div class="beef__text">
+      <h2 id="boef" data-turn>Bøfsandwich <br />med sovs</h2>
+      <p data-turn="0.06">Ristede løg på toppen, syltede agurker i midten og brun sovs ud over det hele. Tag den med kniv og gaffel, eller tag chancen.</p>
+      <dl class="pair" data-turn="0.12">
+        <div><dt>150 g bøf</dt><dd>{beef[0]} kr.</dd></div>
+        <div><dt>250 g bøf</dt><dd>{beef[1]} kr.</dd></div>
+      </dl>
+    </div>
+    <div class="beef__art"><Sandwich /></div>
+  </section>
+
+  <section class="dogs" aria-labelledby="hotdog">
+    <h2 id="hotdog" data-turn>Rød eller ristet?</h2>
+    <Hotdog />
+    <ul class="dogs__list">
+      {dogs.map((d) => <li><span>{d.name}</span><b>{d.price} kr.</b></li>)}
+    </ul>
+  </section>
+
+  <section class="index" aria-labelledby="alt">
+    <h2 id="alt" class="index__title">Resten af menuen</h2>
+    <ul>
+      {menu.map((c) => (
+        <li><a class="row" href={`/menu/#${c.id}`}>
+          <span class="row__body">
+            <span class="row__face"><span class="row__name">{c.name}</span><span class="row__meta">{c.teaser}</span><span class="row__price">fra {fromPrice(c)} kr.</span></span>
+            <span class="row__face row__face--back" aria-hidden="true"><span class="row__name">{c.teaser}</span><span class="row__price">fra {fromPrice(c)} kr.</span></span>
+          </span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

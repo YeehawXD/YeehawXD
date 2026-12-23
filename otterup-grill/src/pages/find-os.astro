@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Spid from '../components/Spid.astro';
+import Turn from '../components/Turn.astro';
+import { site, clock } from '../data/site';
+---
+<Base title="Find os" description="Otterup Grill ligger på Plantagevej 6, 5450 Otterup. Åbent alle dage kl. 12 til 20. Ring på 30 40 20 20, eller få rutevejledning.">
+  <section class="phead">
+    <h1 class="sr-only">Find Otterup Grill</h1>
+    <Spid words={['FIND OS', 'OTTERUP', 'KOM IND', 'RING NU']} />
+  </section>
+  <section class="find">
+    <div class="find__addr">
+      <h2>{site.street}<br />{site.zip} {site.city}</h2>
+      <Turn href={site.route} label="Vis vej" class="turn--btn turn--ink" />
+    </div>
+    <div class="find__col">
+      <h3>Åbningstider</h3>
+      <p>Mandag til søndag<br />kl. {clock(site.opens)} til {clock(site.closes)}</p>
+      <p class="find__status" data-status>Åbent alle dage</p>
+    </div>
+    <div class="find__col">
+      <h3>Bestilling</h3>
+      <p>Ring, og sig, hvad du vil have, og hvornår du kommer. Kylling fra spyddet skal helst bestilles inden kl. {clock(site.chicken.orderBy)}.</p>
+      <Turn href={site.phoneHref} label={`Ring ${site.phone}`} class="turn--btn turn--red" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Spid from '../components/Spid.astro';
+import Turn from '../components/Turn.astro';
+---
+<Base title="Siden er udsolgt" description="Den side findes ikke hos Otterup Grill. Gå til menuen, eller ring på 30 40 20 20." noindex>
+  <section class="phead phead--full">
+    <h1 class="sr-only">Siden findes ikke</h1>
+    <Spid words={['UDSOLGT', 'GRILLEN', 'UDSOLGT', 'KYLLING']} />
+    <p>Den side har vi ikke på menuen. Alt det andet har vi.</p>
+    <Turn href="/menu/" label="Se menuen" class="turn--btn turn--ink" />
+  </section>
+</Base>

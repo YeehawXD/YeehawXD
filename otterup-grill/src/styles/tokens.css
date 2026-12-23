@@ -1,0 +1,37 @@
+@font-face { font-family: 'League Spartan'; src: url('/fonts/league-spartan-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; src: url('/fonts/schibsted-grotesk-400_700-normal.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+
+:root {
+  /* Farver fra disken */
+  --skind: #f4a62a;   /* stegt skind */
+  --sovs: #24130d;    /* brun sovs */
+  --staal: #e3e7e7;   /* grillens stål */
+  --poelse: #b9151b;  /* rød pølse */
+  --hvid: #ffffff;
+  --muted: #5b4a42;
+
+  --c-bg: var(--staal);
+  --c-fg: var(--sovs);
+  --c-muted: var(--muted);
+  --c-line: rgb(36 19 13 / 0.18);
+  --c-accent: var(--sovs);
+  --c-curtain: var(--skind);
+
+  --f-display: 'League Spartan', 'Arial Black', sans-serif;
+  --f-body: 'Schibsted Grotesk', system-ui, sans-serif;
+
+  --t-mega: clamp(3.5rem, 1rem + 11.5vw, 13rem);
+  --t-xl: clamp(2.6rem, 1.5rem + 4.9vw, 6.25rem);
+  --t-l: clamp(1.6rem, 1.2rem + 1.8vw, 2.9rem);
+  --t-m: clamp(1.2rem, 1.1rem + 0.5vw, 1.55rem);
+  --t-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --t-s: 0.9375rem;
+  --t-xs: 0.875rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --rod: clamp(6px, 0.75vw, 13px);
+  --radius: 0px;
+
+  --z-gl: 0; --z-content: 1; --z-header: 50; --z-cursor: 80; --z-curtain: 90; --z-loader: 100;
+}

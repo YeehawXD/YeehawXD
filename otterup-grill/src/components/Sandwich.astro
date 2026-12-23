@@ -1,0 +1,23 @@
+---
+// Bøfsandwich med sovs, tegnet lag for lag. data-layer er hvor langt oppe laget starter, før det falder på plads.
+const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+const crumbs = Array.from({ length: 46 }, () => {
+  const t = rnd() * 2 - 1, x = 400 + t * 215, top = 178 + t * t * 92;
+  return { x, y: top - 6 + rnd() * 34, w: 16 + rnd() * 26, h: 8 + rnd() * 7, r: rnd() * 150 - 75, c: ['#f4a62a', '#d97a18', '#a4520f', '#fff1d6'][Math.floor(rnd() * 3.5)] };
+});
+---
+<svg class="stack" data-stack viewBox="0 0 800 760" role="img" aria-label="Tegning af en bøfsandwich, hvor den brune sovs løber ned over bolle, syltede agurker, bøf og rødbeder">
+  <ellipse cx="400" cy="668" rx="372" ry="66" fill="#e3e7e7" /><ellipse cx="400" cy="656" rx="372" ry="62" fill="#fff" /><ellipse cx="400" cy="652" rx="300" ry="44" fill="#e3e7e7" />
+  <path d="M170 560h460c10 0 16 8 14 18-8 48-60 72-120 72H276c-60 0-112-24-120-72-2-10 4-18 14-18Z" fill="#d97a18" /><path d="M170 560h460c10 0 16 8 14 18H156c-2-10 4-18 14-18Z" fill="#ffd98a" />
+  <g data-layer="-60">{[200, 296, 392, 488].map((x, i) => <ellipse cx={x + 56} cy={548 - (i % 2) * 6} rx="74" ry="17" fill={i % 2 ? '#7d0f3a' : '#64092d'} />)}</g>
+  <g data-layer="-130"><rect x="150" y="462" width="500" height="78" rx="38" fill="#4a2413" /><path d="M176 478c90-14 360-16 446 0-80 4-350 6-446 0Z" fill="#6d3a20" /></g>
+  <g data-layer="-200"><path d="M150 446c40-22 460-22 500 0 14 10 6 26-8 26-20 0-22 34-42 34s-20-30-44-30-24 18-44 18-24-20-60-20-30 44-54 44-24-42-56-42-34 20-58 20-24-24-52-24-30 14-48 14c-24 0-52-26-34-40Z" fill="#ffd23f" /></g>
+  <g data-layer="-270">{[176, 268, 360, 452, 544].map((x, i) => <g transform={`rotate(${i % 2 ? 4 : -5} ${x + 40} 428)`}><ellipse cx={x + 40} cy="432" rx="62" ry="17" fill="#4d6b1c" /><ellipse cx={x + 40} cy="427" rx="58" ry="14" fill="#a9bf4a" /><ellipse cx={x + 40} cy="427" rx="34" ry="6" fill="#c9d977" /></g>)}</g>
+  <g data-layer="-350"><path d="M146 414C132 268 262 168 400 168s268 100 254 246c-1 12-10 18-22 18H168c-12 0-21-6-22-18Z" fill="#d97a18" /><path d="M196 330c18-74 84-120 160-128-54 26-100 70-116 130-8 22-48 20-44-2Z" fill="#f4a62a" /></g>
+  <g data-sauce>
+    <path d="M400 158C262 158 152 250 138 392C132 452 134 494 142 520C150 542 178 540 184 514C190 484 188 448 210 448C234 448 224 520 230 566C236 598 274 598 280 566C286 516 276 462 300 462C324 462 316 566 322 622H372C378 552 368 474 392 474C416 474 408 540 414 584C420 614 456 614 462 584C468 536 458 456 482 456C506 456 498 560 504 622H550C556 552 546 446 570 446C596 446 602 484 610 514C617 542 648 542 656 520C666 492 668 452 662 392C648 250 538 158 400 158Z" fill="#3a1d10" />
+    <path d="M226 300c24-58 82-96 150-104-46 22-92 58-112 108-10 20-46 16-38-4Z" fill="#7b4527" /><path d="M590 300c18 26 28 56 32 90-14-32-26-58-40-78-8-12 0-22 8-12Z" fill="#7b4527" />
+    <path d="M116 652c-8-34 70-40 128-38 60-22 240-26 310 0 64-6 140 8 128 42-10 30-140 40-282 40S124 684 116 652Z" fill="#3a1d10" /><path d="M210 640c60-10 150-12 200-8-60 4-140 8-200 14Z" fill="#7b4527" />
+  </g>
+  <g>{crumbs.map((c) => <rect data-crumb x={c.x - c.w / 2} y={c.y} width={c.w} height={c.h} rx="3" fill={c.c} transform={`rotate(${c.r.toFixed(0)} ${c.x} ${c.y})`} />)}</g>
+</svg>
