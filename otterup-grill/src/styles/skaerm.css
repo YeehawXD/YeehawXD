@@ -5,13 +5,13 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* 1rem = 16 px på en skærm på 1920 x 1080. Alt vokser med på større skærme. */
 html { font-size: min(calc(100vw / 120), calc(100vh / 67.5)); }
-body { display: grid; place-items: center; height: 100vh; overflow: hidden; background: #111827; color: #111827; font-family: 'Inter', system-ui, sans-serif; }
+body { display: grid; place-items: center; height: 100vh; overflow: hidden; background: #1c1a18; color: #1c1a18; font-family: 'Inter', system-ui, sans-serif; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 h1, h2, b, td, .navn, .fakta strong { font-family: 'Sofia', 'Arial Narrow', sans-serif; font-weight: 900; text-transform: uppercase; }
-.board { --s: 1; position: relative; display: grid; grid-template-columns: 30rem minmax(0, 1fr); width: 120rem; height: 67.5rem; overflow: hidden; background: #f5f5f5; }
+.board { --s: 1; position: relative; display: grid; grid-template-columns: 30rem minmax(0, 1fr); width: 120rem; height: 67.5rem; overflow: hidden; background: #f4f3f1 url('./grillmaerker.svg') 30rem 0 / 78rem; }
 
-/* Det røde felt */
-.felt { display: flex; flex-direction: column; min-height: 0; padding: 2.5rem 2.5rem 2.75rem; background: #991b1b; color: #fff; }
+/* Det mørke felt */
+.felt { display: flex; flex-direction: column; min-height: 0; padding: 2.5rem 2.5rem 2.75rem; background: #4a4541; color: #fff; }
 .navn { margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 0.1875rem solid #fff; font-size: 2.25rem; line-height: 1; }
 [data-bred] { display: block; width: max-content; line-height: 0.8; letter-spacing: -0.01em; white-space: nowrap; }
 h1 span + span { margin-top: 0.06em; }
@@ -29,19 +29,19 @@ h1 span + span { margin-top: 0.06em; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; min-height: 0; margin: 2.5rem 3rem 4.5rem; }
 .col { display: flex; flex-direction: column; gap: calc(1.75rem * var(--s)); min-height: 0; height: 100%; }
 table { width: 100%; border-collapse: collapse; }
-thead { border-bottom: 0.25rem solid #111827; }
+thead { border-bottom: 0.25rem solid #1c1a18; }
 thead th { height: 1px; padding-bottom: 0.375rem; vertical-align: baseline; }
-h2 { font-size: calc(3.25rem * var(--s)); line-height: 0.9; color: #991b1b; }
+h2 { font-size: calc(3.25rem * var(--s)); line-height: 0.9; color: #4a4541; }
 th { text-align: left; font-weight: 400; }
-thead th:not(:first-child) { font-size: calc(1.5rem * var(--s)); font-weight: 600; color: #374151; }
+thead th:not(:first-child) { font-size: calc(1.5rem * var(--s)); font-weight: 600; color: #46413d; }
 thead th:not(:first-child), td { width: calc(7.25rem * var(--s)); padding-left: 1.25rem; text-align: right; white-space: nowrap; }
 tbody th, td { padding-block: calc(0.5rem * var(--s)); vertical-align: middle; }
-tbody tr + tr { border-top: 1px solid #b6bcc6; }
+tbody tr + tr { border-top: 1px solid #bdb7af; }
 b { display: block; font-size: calc(2.75rem * var(--s)); font-weight: 800; line-height: 1; }
-tbody span { display: block; margin-top: calc(0.2rem * var(--s)); font-size: calc(1.375rem * var(--s)); line-height: 1.3; color: #374151; text-wrap: pretty; }
+tbody span { display: block; margin-top: calc(0.2rem * var(--s)); font-size: calc(1.375rem * var(--s)); line-height: 1.3; color: #46413d; text-wrap: pretty; }
 td { font-size: calc(3.125rem * var(--s)); line-height: 1; }
 .col--foto table { flex-grow: 0 !important; }
 .foto2 { flex: 1 0 13rem; position: relative; min-height: 0; margin-top: calc(0.25rem * var(--s)); }
 .foto2 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.foto2.ramme { background: #e5e7eb; color: #374151; }
-.allergi { position: absolute; right: 3rem; bottom: 1.5rem; font-size: 1.375rem; color: #374151; }
+.foto2.ramme { background: #e6e3df; color: #46413d; }
+.allergi { position: absolute; right: 3rem; bottom: 1.5rem; font-size: 1.375rem; color: #46413d; }

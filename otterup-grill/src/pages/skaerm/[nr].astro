@@ -61,7 +61,7 @@ const foto2 = billede(`skaerm-${Astro.params.nr}b`);
       const board = document.querySelector<HTMLElement>('.board')!;
       const box = board.querySelector<HTMLElement>('.cols')!;
       const cols = [...board.querySelectorAll<HTMLElement>('.col')];
-      // De store linjer i det røde felt fylder feltet ud i bredden.
+      // De store linjer i det mørke felt fylder feltet ud i bredden.
       const brede = [...board.querySelectorAll<HTMLElement>('[data-bred]')];
       function fit() {
         for (const e of brede) {

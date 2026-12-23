@@ -34,7 +34,7 @@ export const clock = (h: number) => (h % 1 ? `${Math.floor(h)}.${String(Math.rou
 
 export type Item = { name: string; note?: string; price: number | [number, number]; plus?: boolean };
 export type Group = { title?: string; cols?: [string, string]; items: Item[] };
-/** `tilbud` viser det røde felt "Gør den til en menu" under kategorien. */
+/** `tilbud` viser det mørke felt "Gør den til en menu" under kategorien. */
 export type Category = { id: string; name: string; intro?: string; tilbud?: string; groups: Group[] };
 
 const beef: [string, string] = ['150 g', '250 g'];

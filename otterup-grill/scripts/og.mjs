@@ -9,6 +9,6 @@ await page.addStyleTag({ content: '.head, .info, .hero__cta { display: none !imp
 await page.waitForTimeout(300);
 await page.screenshot({ path: 'public/og.png' });
 await page.setViewportSize({ width: 180, height: 180 });
-await page.setContent(`<style>body{margin:0;background:#991B1B}svg{display:block;width:180px}</style>${await readFile('public/favicon.svg', 'utf8')}`);
+await page.setContent(`<style>body{margin:0;background:#4a4541}svg{display:block;width:180px}</style>${await readFile('public/favicon.svg', 'utf8')}`);
 await page.screenshot({ path: 'public/apple-touch-icon.png' });
 await browser.close();

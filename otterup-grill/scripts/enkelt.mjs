@@ -11,7 +11,7 @@ html = await byt(html, /<script type="module" src="([^"]+)"><\/script>/g, async 
 html = html.replace(/<link rel="(preload|sitemap|apple-touch-icon)"[^>]*>/g, '').replace(/<source [^>]*>/g, '').replace(/ srcset="[^"]*"/g, '');
 html = await byt(html, /(href|src)="(\/[^"#]+\.(?:svg|jpe?g|png|webp))"/g, async (m) => `${m[1]}="${await inde(m[2])}"`);
 html = html.replaceAll('href="/#', 'href="#');
-html = html.replace('</title>', '</title><meta name="claude:search" content="Hjemmeside for Grillen i Otterup, en grillbar på Plantagevej 6. Viser menukort med priser i kategorier, åbningstider, adresse, rute og telefonnummer. Rød forside med store hvide bogstaver.">');
+html = html.replace('</title>', '</title><meta name="claude:search" content="Hjemmeside for Grillen i Otterup, en grillbar på Plantagevej 6. Viser menukort med priser i kategorier, åbningstider, adresse, rute og telefonnummer. Mørkegrå forside med store hvide bogstaver.">');
 const rest = [...html.matchAll(/(?:href|src)="\/[^"]*"/g)].map((m) => m[0]);
 if (rest.length) throw new Error(`Peger stadig på andre filer: ${rest.join(' ')}`);
 await mkdir('enkelt', { recursive: true });

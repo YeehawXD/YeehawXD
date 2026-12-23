@@ -12,9 +12,9 @@ npm run build    # færdig side i dist/
 Alt ligger i `src/data/site.ts`: retter, priser, åbningstider, telefon og adresse.
 
 - **Lukkedage:** skriv datoerne i `closedDates`, fx `['2026-12-24', '2026-12-25']`. Så står der "Lukket i dag" på siden.
+- **Farver:** øverst i `src/styles/site.css` og i `src/styles/skaerm.css`. Baggrunden med grillmærker tegnes af `scripts/moenster.py`.
 - **Billeder:** læg dem i `src/billeder/`. Navnene står i `src/billeder/LÆS-MIG.md`. Uden et billede viser forsiden fire retter med priser i stedet.
 - **Online bestilling:** sæt linket ind i `orderUrl`. Så kommer knappen "Bestil online" frem på siden.
-- **Farver:** står øverst i `src/styles/site.css`.
 - **Nyt domæne:** ret det tre steder: `src/data/site.ts`, `astro.config.mjs` og `public/robots.txt`.
 
 ## Menuskærme

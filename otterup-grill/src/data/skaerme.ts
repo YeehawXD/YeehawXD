@@ -8,8 +8,8 @@ const g = (id: string, i: number, title?: string): Group => {
 };
 const pita = g('kylling', 1);
 
-/** titel: én linje pr. ord i det røde felt. fakta: det store nederst i feltet.
- *  motiv: hvad billedet i det røde felt skal vise (skaerm-1.jpg). ekstra: et billede til, nederst i kolonne 0 eller 1 (skaerm-2b.jpg). */
+/** titel: én linje pr. ord i det mørke felt. fakta: det store nederst i feltet.
+ *  motiv: hvad billedet i det mørke felt skal vise (skaerm-1.jpg). ekstra: et billede til, nederst i kolonne 0 eller 1 (skaerm-2b.jpg). */
 export type Skaerm = { titel: string[]; fakta: { stort: string; tekst: string }; motiv: string; ekstra?: { kol: 0 | 1; motiv: string }; cols: [Group[], Group[]] };
 export const skaerme: Skaerm[] = [
   {
