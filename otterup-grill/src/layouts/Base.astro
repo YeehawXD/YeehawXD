@@ -2,8 +2,8 @@
 import { site, clock } from '../data/site';
 import Icon from '../components/Icon.astro';
 import '../styles/site.css';
-import font from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
-import fontFed from '@fontsource/poppins/files/poppins-latin-800-normal.woff2?url';
+import font from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import fontFed from '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2?url';
 
 interface Props { title?: string; description?: string; noindex?: boolean }
 const { title = site.title, description = site.description, noindex } = Astro.props;

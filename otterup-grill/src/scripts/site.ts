@@ -16,6 +16,9 @@ function paintStatus() {
     : 'Lukket for i dag';
   $$('[data-status]').forEach((e) => { e.textContent = line; });
   document.documentElement.classList.toggle('is-open', open);
+  // Hvor langt er vi på dagen? Den røde streg under Åbningstider.
+  const nu = closed ? 0 : Math.min(Math.max((h - site.opens) / (site.closes - site.opens), 0), 1);
+  document.querySelector<HTMLElement>('[data-dag]')?.style.setProperty('--nu', `${nu * 100}%`);
 }
 paintStatus();
 setInterval(paintStatus, 30_000);

@@ -4,11 +4,11 @@ import { Image } from 'astro:assets';
 import { site, note } from '../../data/site';
 import { skaerme } from '../../data/skaerme';
 import { billede } from '../../data/billeder';
-import Flammer from '../../components/Flammer.astro';
 import '../../styles/skaerm.css';
 
 export const getStaticPaths = () => skaerme.map((s, i) => ({ params: { nr: String(i + 1) }, props: { s } }));
 const { s } = Astro.props;
+const navn = s.titel.join(' ').replace('- ', '');
 const foto = billede(`skaerm-${Astro.params.nr}`);
 ---
 <!doctype html>
@@ -16,44 +16,52 @@ const foto = billede(`skaerm-${Astro.params.nr}`);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{`Skærm ${Astro.params.nr}: ${s.title} | ${site.name}`}</title>
-    <meta name="description" content={`Menuskærm fra ${site.name}: ${s.title}.`} />
+    <title>{`Skærm ${Astro.params.nr}: ${navn} | ${site.name}`}</title>
+    <meta name="description" content={`Menuskærm fra ${site.name}: ${navn}.`} />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <main class:list={['board', foto && 'board--foto']}>
-      <header><h1>{s.title}</h1><p>{site.name}</p></header>
+      <header class="felt">
+        <p class="navn">{site.name}</p>
+        <h1 aria-label={navn}>{s.titel.map((l) => <span data-bred>{l}</span>)}</h1>
+        {foto && <Image class="foto" src={foto} alt="" width={1000} loading="eager" />}
+        <div class="fakta"><strong data-bred>{s.fakta.stort}</strong><p>{s.fakta.tekst}</p></div>
+      </header>
       <div class="cols">
-        {s.cols.map((groups, ci) => (
+        {s.cols.map((groups) => (
           <div class="col">
             {groups.map((g) => (
-              <div class="kort"><table>
+              <table style={`flex-grow:${g.items.length}`}>
                 <thead><tr><th scope="col"><h2>{g.title}</h2></th>{(g.cols ?? ['']).map((c) => <th scope="col">{c || <span class="sr">Pris</span>}</th>)}</tr></thead>
                 <tbody>
                   {g.items.map((i) => (
                     <tr>
                       <th scope="row"><b>{i.name}</b>{i.note && <span>{note(i.note)}</span>}</th>
-                      {[i.price].flat().map((p) => <td>{i.plus && '+'}{p}<small> kr.</small></td>)}
+                      {[i.price].flat().map((p) => <td>{i.plus && '+'}{p},-</td>)}
                     </tr>
                   ))}
                 </tbody>
-              </table></div>
+              </table>
             ))}
-            {ci === 1 && s.tilbud && <div class="tilbud"><p><b>{s.tilbud.titel}</b><span>{s.tilbud.tekst}</span></p><strong>{s.tilbud.pris}</strong></div>}
           </div>
         ))}
       </div>
-      <Flammer />
-      <footer>{s.note && <p class="note">{s.note}</p>}<p>Har du allergi? Spørg ved disken.</p></footer>
-      {foto && <Image class="foto" src={foto} alt="" width={1200} loading="eager" />}
+      <p class="allergi">Har du allergi? Spørg ved disken.</p>
     </main>
     <script>
       // Gør teksten så stor, som der er plads til, også når der kommer flere retter på.
       const board = document.querySelector<HTMLElement>('.board')!;
       const box = board.querySelector<HTMLElement>('.cols')!;
       const cols = [...board.querySelectorAll<HTMLElement>('.col')];
+      // De store linjer i det røde felt fylder feltet ud i bredden.
+      const brede = [...board.querySelectorAll<HTMLElement>('[data-bred]')];
       function fit() {
+        for (const e of brede) {
+          e.style.fontSize = '100px';
+          e.style.fontSize = `${(100 * e.parentElement!.clientWidth) / e.getBoundingClientRect().width}px`;
+        }
         for (let s = 1.35; s >= 0.5; s -= 0.01) {
           board.style.setProperty('--s', s.toFixed(2));
           if (cols.every((c) => c.scrollHeight <= box.clientHeight && c.scrollWidth <= c.clientWidth)) break;

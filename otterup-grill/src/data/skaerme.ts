@@ -1,19 +1,42 @@
 // De 5 menuskærme. Retter og priser hentes fra site.ts, så de kun skal rettes ét sted.
-import { menu, type Group } from './site';
+import { clock, menu, menuTilbud, site, type Group } from './site';
 
 const g = (id: string, i: number, title?: string): Group => {
   const group = menu.find((c) => c.id === id)?.groups[i];
   if (!group) throw new Error(`Skærm: fandt ikke gruppe ${i} i "${id}"`);
   return { ...group, title: title ?? group.title };
 };
-const intro = (id: string) => menu.find((c) => c.id === id)!.intro!;
+const pita = g('kylling', 1);
 
-export type Skaerm = { title: string; note?: string; tilbud?: { pris: string; titel: string; tekst: string }; cols: [Group[], Group[]] };
-const tilbud = { pris: '+49 kr.', titel: 'Gør den til en menu', tekst: 'Med pommes frites og en halv liter sodavand' };
+/** titel: én linje pr. ord i det røde felt. fakta: det store nederst i feltet. */
+export type Skaerm = { titel: string[]; fakta: { stort: string; tekst: string }; cols: [Group[], Group[]] };
 export const skaerme: Skaerm[] = [
-  { title: 'Burgere', note: 'Sulten? Tag den store med 250 g bøf.', tilbud, cols: [[g('burgere', 0, 'Oksebøf')], [g('burgere', 1)]] },
-  { title: 'Kylling, bøfsandwich og pita', note: 'Spydstegt kylling er klar ca. kl. 17.30. Bestil inden kl. 15.', cols: [[g('kylling', 0), g('sandwich', 0, 'Bøfsandwich')], [{ ...g('kylling', 1), items: [...g('kylling', 1).items, { name: 'Menu til pita eller bøfsandwich', note: tilbud.tekst, price: 49, plus: true }] }, g('kylling', 2)]] },
-  { title: 'Pølser og mix', note: 'Lille mix er med 1 dyp, stor mix med 2.', cols: [[g('poelser', 0, 'Pølser'), g('poelser', 1)], [g('mix', 0), g('mix', 1)]] },
-  { title: 'Snackkurve', note: intro('snacks'), cols: [[g('snacks', 0), g('kylling', 3)], [g('snacks', 1), g('mix', 2)]] },
-  { title: 'Børnemenu og drikkevarer', note: 'Børnemenuer er med pommes frites, 1 juice og 1 dyp. Til børn under 6 år.', cols: [[g('boern', 0, 'Børnemenu')], [g('drikke', 0, 'Drikkevarer'), g('boern', 1, 'Børn uden menu')]] },
+  {
+    titel: ['Burgere'],
+    fakta: { stort: `+${menuTilbud.pris},-`, tekst: `Gør burger eller bøfsandwich til en menu. ${menuTilbud.tekst}.` },
+    cols: [[g('burgere', 0, 'Oksebøf')], [g('burgere', 1), g('sandwich', 0, 'Bøfsandwich')]],
+  },
+  {
+    titel: ['Kylling', 'og pita'],
+    fakta: { stort: `Kl. ${clock(site.chicken.ready)}`, tekst: `Så er den spydstegte kylling klar. Bestil inden kl. ${clock(site.chicken.orderBy)}.` },
+    cols: [
+      [g('kylling', 0), { ...pita, items: [...pita.items, { name: 'Pita som menu', note: menuTilbud.tekst, price: menuTilbud.pris, plus: true }] }],
+      [g('kylling', 2), g('kylling', 3)],
+    ],
+  },
+  {
+    titel: ['Pølser', 'og mix'],
+    fakta: { stort: 'Vælg dyp', tekst: 'Lille mix er med 1 dyp, stor mix med 2. Dressing kommer ved siden af.' },
+    cols: [[g('poelser', 0, 'Pølser'), g('poelser', 1)], [g('mix', 0), g('mix', 1)]],
+  },
+  {
+    titel: ['Snack-', 'kurve'],
+    fakta: { stort: 'Vælg dyp', tekst: 'Mayo, barbecue eller hvidløg til kurven.' },
+    cols: [[g('snacks', 0), g('mix', 2)], [g('snacks', 1)]],
+  },
+  {
+    titel: ['Børn og', 'drikke'],
+    fakta: { stort: 'Med det hele', tekst: 'Børnemenuer er med pommes frites, 1 juice og 1 dyp. Til børn under 6 år.' },
+    cols: [[g('boern', 0, 'Børnemenu')], [g('drikke', 0, 'Drikkevarer'), g('boern', 1, 'Uden menu')]],
+  },
 ];

@@ -26,12 +26,16 @@ export const site = {
   chicken: { orderBy: 15, ready: 17.5 },
 };
 
+/** Tillægget, når en ret laves som menu. */
+export const menuTilbud = { pris: 49, tekst: 'Med pommes frites og en halv liter sodavand' };
+
 /** 17.5 → "17.30", 12 → "12" */
 export const clock = (h: number) => (h % 1 ? `${Math.floor(h)}.${String(Math.round((h % 1) * 60)).padStart(2, '0')}` : String(h));
 
 export type Item = { name: string; note?: string; price: number | [number, number]; plus?: boolean };
 export type Group = { title?: string; cols?: [string, string]; items: Item[] };
-export type Category = { id: string; name: string; intro?: string; groups: Group[] };
+/** `tilbud` viser det røde felt "Gør den til en menu" under kategorien. */
+export type Category = { id: string; name: string; intro?: string; tilbud?: string; groups: Group[] };
 
 const beef: [string, string] = ['150 g', '250 g'];
 const size: [string, string] = ['Lille', 'Stor'];
@@ -40,7 +44,7 @@ export const menu: Category[] = [
   {
     id: 'burgere',
     name: 'Burgere',
-    intro: 'Gør den til en menu med pommes frites og en halv liter sodavand for 49\u00a0kr. oveni.',
+    tilbud: 'Gør den til en menu',
     groups: [
       {
         cols: beef,
@@ -95,7 +99,8 @@ export const menu: Category[] = [
   {
     id: 'kylling',
     name: 'Kylling og retter',
-    intro: 'Spydstegt kylling er klar ca. kl. 17.30. Bestil den inden kl. 15. Pita kan blive til en menu med pommes frites og en halv liter sodavand for 49\u00a0kr. oveni.',
+    intro: 'Spydstegt kylling er klar ca. kl. 17.30. Bestil den inden kl. 15.',
+    tilbud: 'Gør din pita til en menu',
     groups: [
       {
         title: 'Kylling',
@@ -158,7 +163,7 @@ export const menu: Category[] = [
   {
     id: 'sandwich',
     name: 'Bøfsandwich',
-    intro: 'Kan også blive til en menu med pommes frites og en halv liter sodavand for 49\u00a0kr. oveni.',
+    tilbud: 'Gør den til en menu',
     groups: [
       {
         cols: beef,

@@ -2,41 +2,54 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Flammer from '../components/Flammer.astro';
 import { billede } from '../data/billeder';
-import { menu, site, clock, ret, note } from '../data/site';
+import { menu, menuTilbud, site, clock, ret, note } from '../data/site';
 const hours = `kl. ${clock(site.opens)} til ${clock(site.closes)}`;
 const foto = billede('forside');
-const sedler = [['burgere', 'Big burger'], ['sandwich', 'Bøfsandwich med brun sovs'], ['kylling', '½ spydstegt kylling']]
+const udvalg = [['burgere', 'Big burger'], ['sandwich', 'Bøfsandwich med brun sovs'], ['kylling', '½ spydstegt kylling'], ['poelser', 'Fransk hotdog']]
   .map(([id, name]) => { const r = ret(id, name); return { id, name, fra: r.fra, to: Array.isArray(r.price) }; });
+// Dagens gang: tidspunkterne ligger i det rigtige forhold på linjen.
+const dag = [
+  { t: site.opens, txt: 'Vi åbner' },
+  { t: site.chicken.orderBy, txt: 'Frist for at bestille spydstegt kylling' },
+  { t: site.chicken.ready, txt: 'Kyllingen er klar' },
+  { t: site.closes, txt: 'Vi lukker' },
+].map((d) => ({ ...d, x: ((d.t - site.opens) / (site.closes - site.opens)) * 100 }));
 ---
 <Base>
   <section class="hero">
-    <div class="wrap hero__in">
-      <div class="hero__text">
-        <h1>{site.name.replace(' i ', ' i\u00a0')}</h1>
-        <p class="hero__tag"><strong>Sulten? Så kom forbi.</strong> Vi har burgere, bøfsandwich med brun sovs og kylling stegt på spyd.</p>
-        <div class="hero__cta">
-          {site.orderUrl && <a class="btn" href={site.orderUrl}>Bestil online</a>}
-          <a class:list={['btn', site.orderUrl && 'btn--line']} href="#menukort">Se menukort</a>
-          <a class="btn btn--line" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
+    <div class="wrap">
+      <h1><span><i>Grillen</i></span> <span><i>i Otterup</i></span></h1>
+      <div class="hero__in">
+        <div class="hero__text">
+          <p>Burgere, bøfsandwich med brun sovs og kylling stegt på spyd. Kom forbi, eller ring, så er maden klar, når du henter.</p>
+          <div class="hero__cta">
+            {site.orderUrl && <a class="btn" href={site.orderUrl}>Bestil online</a>}
+            <a class:list={['btn', site.orderUrl && 'btn--line']} href="#menukort">Se menukort</a>
+            <a class="btn btn--line" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
+          </div>
         </div>
-        <p class="status"><span data-status>Åbent alle dage {hours}</span></p>
+        {foto ? (
+          <div class="hero__img">
+            <Picture src={foto} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 38rem, 100vw" alt="Mad fra Grillen i Otterup" loading="eager" fetchpriority="high" />
+          </div>
+        ) : (
+          <ul class="udvalg">
+            {udvalg.map((s) => <li><a href={`#${s.id}`}><b>{s.name}</b><span>{s.to && 'fra '}<strong>{s.fra},-</strong></span></a></li>)}
+          </ul>
+        )}
       </div>
-      {foto ? (
-        <div class="hero__img">
-          <Picture src={foto} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 34rem, 100vw" alt="Mad fra Grillen i Otterup" loading="eager" fetchpriority="high" />
-        </div>
-      ) : (
-        <ul class="sedler">
-          {sedler.map((s) => <li><a href={`#${s.id}`}><b>{s.name}</b><span>{s.to && 'fra '}<strong>{s.fra}</strong> kr.</span></a></li>)}
-        </ul>
-      )}
     </div>
-    <Flammer />
   </section>
+  <div class="info">
+    <div class="wrap">
+      <p class="status"><span data-status>Åbent alle dage {hours}</span></p>
+      <a href={site.route}><Icon name="pin" />{site.street}, {site.zip} {site.city}</a>
+      <a href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+    </div>
+  </div>
 
-  <section class="sec sec--ark" id="menukort">
+  <section class="sec" id="menukort">
     <div class="wrap">
       <h2>Menukort</h2>
       <p class="sec__intro">Har du allergi? Spørg ved disken, eller ring til os.</p>
@@ -49,6 +62,7 @@ const sedler = [['burgere', 'Big burger'], ['sandwich', 'Bøfsandwich med brun s
             <section class:list={['panel', ci === 0 && 'is-active']} id={c.id} aria-labelledby={`${c.id}-h`}>
               <h3 id={`${c.id}-h`}>{c.name}</h3>
               {c.intro && <p>{c.intro}</p>}
+              {c.tilbud && <p class="tilbud"><span><b>{c.tilbud}</b>{menuTilbud.tekst}</span><strong>+{menuTilbud.pris},-</strong></p>}
               {c.groups.map((g, gi) => (
                 <table class="tab">
                   <caption class={g.title ? undefined : 'sr-only'}>{g.title ?? `${c.name}, ${gi + 1}`}</caption>
@@ -57,7 +71,7 @@ const sedler = [['burgere', 'Big burger'], ['sandwich', 'Bøfsandwich med brun s
                     {g.items.map((i) => (
                       <tr>
                         <th scope="row"><b>{i.name}</b>{i.note && <span>{note(i.note)}</span>}</th>
-                        {[i.price].flat().map((p) => <td colspan={g.cols && !Array.isArray(i.price) ? 2 : undefined}>{i.plus && '+'}{p} kr.</td>)}
+                        {[i.price].flat().map((p) => <td colspan={g.cols && !Array.isArray(i.price) ? 2 : undefined}>{i.plus && '+'}{p},-</td>)}
                       </tr>
                     ))}
                   </tbody>
@@ -71,35 +85,31 @@ const sedler = [['burgere', 'Big burger'], ['sandwich', 'Bøfsandwich med brun s
   </section>
 
   <section class="sec sec--grey" id="aabningstider">
-    <div class="wrap split">
+    <div class="wrap">
       <h2>Åbningstider</h2>
-      <div>
-        <p class="big">Alle dage<br />{hours}</p>
-        <p class="status"><span data-status>Åbent alle dage</span></p>
-      </div>
-      <div class="seddel">
-        <h3>Kylling fra spyddet</h3>
-        <p class="seddel__tid">Klar ca. {clock(site.chicken.ready)}</p>
-        <p>Ring og bestil inden kl. {clock(site.chicken.orderBy)}.</p>
-      </div>
+      <p class="stort">Alle dage {hours}</p>
+      <p class="status"><span data-status>Åbent alle dage</span></p>
+      <ol class="dag" data-dag>
+        {dag.map((d) => <li style={`--x:${d.x}%`}><strong>{clock(d.t)}</strong><span>{d.txt}</span></li>)}
+      </ol>
     </div>
   </section>
 
   <section class="sec" id="find-os">
-    <div class="wrap split">
+    <div class="wrap">
       <h2>Find os</h2>
-      <div class="contact">
-        <div class="kort">
-          <p class="lbl">Adresse</p>
-          <address class="big">{site.street}<br />{site.zip} {site.city}</address>
-          <a class="btn btn--line" href={site.route}><Icon name="pin" />Vis rute</a>
+      <div class="kontakt">
+        <div>
+          <address class="stort">{site.street}<br />{site.zip} {site.city}</address>
+          <a class="btn btn--moerk" href={site.route}><Icon name="pin" />Vis rute</a>
         </div>
-        <div class="kort kort--varm">
-          <p class="lbl">Telefon</p>
-          <a class="big" href={site.phoneHref}>{site.phone}</a>
+        <div>
+          <p class="stort"><a href={site.phoneHref}>{site.phone}</a></p>
           <p>Ring, og sig, hvad du vil have, og hvornår du henter.</p>
-          <a class="btn btn--moerk" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
-          {site.orderUrl && <a class="btn btn--line" href={site.orderUrl}>Bestil online</a>}
+          <div class="hero__cta">
+            <a class="btn btn--roed" href={site.phoneHref}><Icon name="phone" />Ring &amp; bestil</a>
+            {site.orderUrl && <a class="btn btn--moerk" href={site.orderUrl}>Bestil online</a>}
+          </div>
         </div>
       </div>
     </div>
