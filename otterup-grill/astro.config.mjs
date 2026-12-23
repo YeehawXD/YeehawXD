@@ -5,5 +5,6 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://grilleniotterup.dk',
   integrations: [sitemap()],
-  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  // Adresserne fra den gamle hjemmeside, så gamle links stadig virker.
+  redirects: { '/menu-1': '/#menukort', '/kontakt': '/#find-os' },
 });

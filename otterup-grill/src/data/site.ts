@@ -1,13 +1,13 @@
 // ALT INDHOLD BOR HER. Ret tekst, priser og åbningstider i denne fil, så følger hele siden med.
 //
 // Kilde: den gamle hjemmeside (grilleniotterup.dk/menu-1 og /kontakt), hentet december 2026.
-// Skal bekræftes af ejeren: alle priser, åbningstider, telefonnummer, domæne og navnet "Otterup Grill".
+// Skal bekræftes af ejeren: alle priser, åbningstider, telefonnummer, og domæne.
 // Stavning er rettet enkelte steder (fx "Cheese burger" → "Cheeseburger", "Mozarella" → "Mozzarella").
 
 export const site = {
-  name: 'Otterup Grill',
+  name: 'Grillen i Otterup',
   url: 'https://grilleniotterup.dk',
-  title: 'Grillbar i Otterup med spydstegt kylling',
+  title: 'Burgere, pølser og spydstegt kylling',
   description:
     'Grillbar på Plantagevej 6 i Otterup. Spydstegt kylling, burgere, bøfsandwich og hotdogs alle dage kl. 12 til 20. Ring og bestil på 30 40 20 20.',
   phone: '30 40 20 20',
@@ -29,8 +29,8 @@ export const site = {
 export const clock = (h: number) => (h % 1 ? `${Math.floor(h)}.${String(Math.round((h % 1) * 60)).padStart(2, '0')}` : String(h));
 
 export type Item = { name: string; note?: string; price: number | [number, number]; plus?: boolean };
-export type Group = { title?: string; cols?: [string, string]; items: Item[]; side?: boolean };
-export type Category = { id: string; name: string; intro?: string; teaser: string; groups: Group[] };
+export type Group = { title?: string; cols?: [string, string]; items: Item[] };
+export type Category = { id: string; name: string; intro?: string; groups: Group[] };
 
 const beef: [string, string] = ['150 g', '250 g'];
 const size: [string, string] = ['Lille', 'Stor'];
@@ -39,8 +39,7 @@ export const menu: Category[] = [
   {
     id: 'burgere',
     name: 'Burgere',
-    intro: 'Gør den til en menu med pommes frites og en halv liter sodavand for 49 kr. oveni.',
-    teaser: 'Big, bacon, salsa, nacho, jumbo',
+    intro: 'Gør den til en menu med pommes frites og en halv liter sodavand for 49\u00a0kr. oveni.',
     groups: [
       {
         cols: beef,
@@ -70,7 +69,6 @@ export const menu: Category[] = [
     id: 'kylling',
     name: 'Kylling',
     intro: 'De spydstegte er klar ca. kl. 17.30 og bør bestilles inden kl. 15.',
-    teaser: 'Halve fra spyddet eller frituren',
     groups: [
       {
         cols: ['Kylling', 'Med fritter'],
@@ -84,8 +82,7 @@ export const menu: Category[] = [
   {
     id: 'sandwich',
     name: 'Bøfsandwich og pita',
-    intro: 'Kan også blive til en menu for 49 kr. oveni.',
-    teaser: 'Med eller uden brun sovs',
+    intro: 'Kan også blive til en menu for 49\u00a0kr. oveni.',
     groups: [
       {
         cols: beef,
@@ -108,7 +105,6 @@ export const menu: Category[] = [
   {
     id: 'poelser',
     name: 'Pølser og hotdogs',
-    teaser: 'Rød, ristet, fransk, Big & Spicy',
     groups: [
       {
         items: [
@@ -121,7 +117,6 @@ export const menu: Category[] = [
       },
       {
         title: 'Brød til',
-        side: true,
         items: [
           { name: 'Pølsebrød', price: 7 },
           { name: 'Løgbrød', price: 10 },
@@ -134,7 +129,6 @@ export const menu: Category[] = [
   {
     id: 'mix',
     name: 'Mix og tallerkener',
-    teaser: 'Pølsemix, kebabmix, herregårdsbøf',
     groups: [
       {
         title: 'Mix, dressing ved siden af',
@@ -156,7 +150,6 @@ export const menu: Category[] = [
       },
       {
         title: 'Ved siden af',
-        side: true,
         cols: size,
         items: [
           { name: 'Pommes frites', price: [35, 46] },
@@ -164,7 +157,6 @@ export const menu: Category[] = [
         ],
       },
       {
-        side: true,
         items: [
           { name: 'Husets skinketoast', price: 30 },
           { name: 'Kæmpe forårsrulle', price: 30 },
@@ -177,7 +169,6 @@ export const menu: Category[] = [
     id: 'snacks',
     name: 'Snacks og kurve',
     intro: 'Vælg mellem mayo, barbecue og hvidløg til kurvene.',
-    teaser: 'Løgringe, chili cheese, tre kurve',
     groups: [
       {
         title: 'Kurve til deling',
@@ -205,7 +196,6 @@ export const menu: Category[] = [
     id: 'boern',
     name: 'Børnemenuer',
     intro: 'Til børn under 6 år. Der er altid juice og en dyppelse med.',
-    teaser: 'Med juice og dyppelse',
     groups: [
       {
         items: [
@@ -221,8 +211,7 @@ export const menu: Category[] = [
   },
   {
     id: 'drikke',
-    name: 'Drikkelse',
-    teaser: 'Sodavand, øl og fire størrelser Cocio',
+    name: 'Drikkevarer',
     groups: [
       {
         items: [
@@ -238,7 +227,3 @@ export const menu: Category[] = [
     ],
   },
 ];
-
-// "fra"-prisen regnes uden tilkøb og tilbehør, så den ikke lover for meget.
-const prices = (c: Category) => c.groups.filter((g) => !g.side).flatMap((g) => g.items.filter((i) => !i.plus).flatMap((i) => i.price));
-export const fromPrice = (c: Category) => Math.min(...prices(c));
